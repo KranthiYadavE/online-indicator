@@ -1,0 +1,149 @@
+/* ---- Design tokens: change colors here ---- */
+:root {
+  --color-online: #22c55e;   /* green */
+  --color-offline: #9ca3af;  /* grey  */
+  --color-bg: #f4f5f7;
+  --color-card: #ffffff;
+  --color-text: #1f2937;
+  --color-muted: #6b7280;
+  --color-border: #e5e7eb;
+  --color-accent: #2563eb;
+  --color-avatar-bg: #e0e7ff;
+  --color-avatar-text: #3730a3;
+  --color-error-bg: #fef2f2;
+  --color-error-text: #b91c1c;
+  --radius: 12px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 48px 16px;
+}
+
+.card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--color-card);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  padding: 24px;
+  align-self: flex-start;
+}
+
+.card-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.card-header h1 { font-size: 20px; margin: 0; }
+.count { font-size: 13px; color: var(--color-muted); }
+
+.me-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+.me-picker select {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font: inherit;
+  background: #fff;
+}
+
+.banner {
+  font-size: 13px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+.banner--error { background: var(--color-error-bg); color: var(--color-error-text); }
+
+.user-list { list-style: none; margin: 0; padding: 0; }
+
+.user-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.user-row:last-child { border-bottom: none; }
+
+.avatar {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-avatar-bg);
+  color: var(--color-avatar-text);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* The status dot: the whole point of the app */
+.dot {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 2px solid var(--color-card);
+  transition: background-color 0.3s ease;
+}
+.dot--online { background: var(--color-online); }
+.dot--offline { background: var(--color-offline); }
+
+.user-info { display: flex; flex-direction: column; }
+.user-name { font-weight: 500; display: flex; align-items: center; gap: 6px; }
+.you-tag {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-accent);
+  background: #eff6ff;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+.user-status { font-size: 12px; }
+.user-status--online { color: #16a34a; }
+.user-status--offline { color: var(--color-muted); }
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+  gap: 8px;
+}
+.muted { font-size: 12px; color: var(--color-muted); }
+
+.btn {
+  border: 1px solid var(--color-border);
+  background: #fff;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.btn:hover { background: var(--color-bg); }
